@@ -1,0 +1,97 @@
+BAGIAN A : Sintaks dan Penamaan
+
+1.Analisis Eror
+- Nama variabel tidak mengikuti aturan (int Number2 = 10;)
+- Menggunakan keyword Java sebagai nama variabel (int class = 25;)
+- Nama variabel tidak deskriptif / tidak sesuai aturan penamaan(double NilaiRata = 85.5;)
+
+2.Naming Convention
+- namaLengkapMahasiswa
+Mulai dari huruf kecil : nama
+Lanjutannya huruf besar di awal : LengkapMahasiswa
+jadi gampang dibaca,artinya variabel ini untuk menyimpan nama lengkap mahasiswa
+
+- nomorIndukMahasiswa
+Sama,diawal huruf kecil : nomor
+Lalu kata berikutnya huruf besar di awal:IndukMahasiswa
+Dari namanya aja udah jelas ini buat menyimpan NIM mahasiswa
+
+- statusAktifkuiah
+Dimulai huruf kecil: status
+kata selanjutnya pakai huruf besar di awal : Aktifkuliah
+Dari namanya jelas banget : buat menyimpan apakah mahasiswa masih aktif kuliah
+atau tidak
+
+3.Clas Naming
+Kalau nama class di file salah (misalnya syntaxchecker) saat di-compile
+akan eror karena nama class public harus sama persis dengan nama file.
+Jadi syntaxChecker.java wajib punya public class SyntaxChecker,kalau
+beda huruf besar-kecilnya,program tidak bisa jalan
+
+BAGIAN B: Tipe Data dan Casting
+
+1. Kalau pakai int, hasil pembagian selalu dibulatkan, misalnya 5 / 2 = 2.
+Kalau pakai double, hasilnya bisa ada koma, jadi 5 / 2 = 2.5. jadi bedanya,int
+buang koma,double simpan koma
+
+2.alam program TypeCastingExperiment, data loss yang paling signifikan terjadi pada
+bagian Overflow Example. Pada kasus ini, nilai int sebesar 300 dikonversi menjadi byte.
+Karena tipe data byte hanya bisa menampung nilai dari -128 sampai 127, angka 300
+erlalu besar sehingga hasil konversinya tidak lagi 300, melainkan berubah menjadi 44.
+Perubahan ini disebut overflow, di mana data “meluber” dan nilainya berputar kembali ke
+rentang yang bisa ditampung. Hal ini jauh lebih signifikan dibandingkan konversi double
+ke int yang hanya membuang angka di belakang koma (misalnya 123.789 menjadi
+123), karena pada kasus overflow nilainya berubah total dan tidak lagi merepresentasikan
+angka aslinya.
+
+3.Kalau di program DataTypeLimits kita coba kasih nilai 300 ke variabel bertipe byte,
+hasilnya aka muncul error waktu compiler
+byte testByte = 300;
+Error
+incompatible types: possible lossy conversion from int to byte
+Artinya, angka 300 nggak bisa dimasukkan langsung ke byte, karena byte cuma bisa
+menyimpan nilai dari 128-127
+Namun kalau dipaksa dengan casting:
+byte testByte = (byte) 300;
+System.out.println(testByte);
+Hasil outputnya jadi 44
+Kenapa bisa jadi 44? Karena byte itu ukurannya kecil, jadi waktu kamu masukin angka
+300 yang terlalu besar, nilainya “muter balik” ke rentang yang bisa ditampung byte.
+Ibaratnya kayak gelas kecil yang cuma bisa muat 127 ml air, tapi kamu tuang 300 ml.
+Sisanya tumpah, dan yang ketampung bukan lagi 300, tapi hasil “sisa tumpah” yaitu 44.
+
+4.Konversi tipe data yang paling berisiko ada di program TypeCastingExperiment, terutama
+di bagian Overflow Example. Misalnya, waktu kita coba ubah angka 300 (tipe int) jadi
+byte, hasilnya malah berubah jadi 44.
+Kenapa bahaya? Karena nilainya bukan cuma dibulatkan, tapi benar-benar berubah total.
+Bayangin kalau ini dipakai buat hitung uang atau stok barang, angka yang seharusnya 300
+bisa tiba-tiba jadi 44, jelas bikin salah hitung. Jadi, konversi yang bikin overflow kayak gini
+yang paling rawan bikin masalah.
+
+BAGIAN C : Input/output
+
+1.Di program BiodataMahasiswa, saya pakai beberapa method Scanner sesuai jenis data
+yang mau di masukin:
+- nextLine() → buat baca teks yang bisa ada spasi, misalnya nama lengkap ("Andi
+Wijaya"). Kalau pakai yang lain, biasanya cuma kebaca satu kata.
+- nextInt() → buat baca angka bulat kayak umur atau semester. Karena umur nggak
+mungkin ada koma.
+- nextDouble() → buat baca angka desimal yang butuh lebih presisi, contohnya IPK
+(misalnya 3.75).
+- nextFloat() → juga buat angka desimal, tapi lebih ringan. Cocok buat tinggi badan
+yang biasanya nggak terlalu detail (misalnya 170.5).
+- nextBoolean() → buat data yang cuma ada dua pilihan: true/false, misalnya status
+aktif kuliah.
+
+jadi intinya, tiap method dipilih sesuai kebutuhan :teks pakai nextline,angka bulat
+pakai nextin,angka koma pakai nextDouble/nexFloat,dan pilihanya ya/tidak pakai
+nextBoolean
+
+2.Kalau program GradeCalculator dijalankan sekarang terus kita masukin nilai di luar 0–100
+(misalnya 120 atau -10), programnya nggak protes. Dia tetap jalan dan hitung nilai akhir,
+walaupun hasilnya jadi aneh, bisa lebih dari 100 atau malah negatif.
+Kenapa begitu? Karena di kode belum ada aturan (validasi) buat ngecek apakah nilai yang
+dimasukin masuk akal atau enggak
+supaya lebih aman,harus ditambah pengecekan.Jadi kalau ada yang masukin nilai
+kurang dari 0 atau lebih dari 100,pogram langsung kasih pesan error dan nggak
+lanjut hitung
